@@ -10,13 +10,13 @@
 #SBATCH --no-requeue
 #SBATCH --array=0-5
 
-HOME_DIR="/gpfs/scratch/fortetenreiro"
-TEST_DIR="${HOME_DIR}/run/${SLURM_JOB_NAME}"
-OPTS=("R1_c" "R2_c" "R2_c_opt" "R3_c" "R6_c" "R7_c")
-OPT="${OPTS[$SLURM_ARRAY_TASK_ID]}"
-JOB_NAME="${OPT}-${SLURM_NNODES}-${SLURM_NTASKS}"
-OUTPUT_FILE="${TEST_DIR}/${JOB_NAME}.out"
-EXE="/gpfs/scratch/fortetenreiro/uhainafil/build/Release/src/uhaina/Uhaina"
+HOME_DIR=/gpfs/scratch/fortetenreiro
+TEST_DIR=${HOME_DIR}/run/${SLURM_JOB_NAME}
+OPTS=(R1_c R2_c R2_opt_c R3_c R6_c R7_c)
+OPT=${OPTS[$SLURM_ARRAY_TASK_ID]}
+JOB_NAME=${OPT}-${SLURM_NNODES}-${SLURM_NTASKS}
+OUTPUT_FILE=${TEST_DIR}/${JOB_NAME}.out
+EXE=/gpfs/scratch/fortetenreiro/uhainafil/build/Release/src/uhaina/Uhaina
 EXE_ARGS="-i ${TEST_DIR}/xml/${OPT}.xml"
 
 export OMP_NUM_THREADS=1
@@ -27,7 +27,7 @@ export OMPI_MCA_coll_hcoll_enable=0
 export UCX_RCACHE_ENABLE=n
 export PAMPA_OVLP_NOGT=0
 
-rm -f "${TEST_DIR}/visu/${OPT}"/*.{h5,loc,mem,report,xmf}
-find "${TEST_DIR}/visu/${OPT}/data" -maxdepth 1 -name "*.txt" -delete
-rm -f "${TEST_DIR}/restart/${OPT}"/*.{root,pampa,post}
-srun --mpi=pmix_v5 --cpu-bind=cores,verbose --distribution=cyclic:cyclic --exact --verbose ${EXE} ${EXE_ARGS} > "${OUTPUT_FILE}" 2>&1
+rm -f ${TEST_DIR}/visu/${OPT}/*.{h5,loc,mem,report,xmf}
+find ${TEST_DIR}/visu/${OPT}/data -maxdepth 1 -name "*.txt" -delete
+rm -f ${TEST_DIR}/restart/${OPT}/*.{root,pampa,post}
+srun --mpi=pmix_v5 --cpu-bind=cores,verbose --distribution=cyclic:cyclic --exact --verbose ${EXE} ${EXE_ARGS} > ${OUTPUT_FILE} 2>&1

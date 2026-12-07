@@ -1,0 +1,7 @@
+module load physics/uhaina_env/02.07.2026
+
+mpicc -o test_cuda test_cuda.c $(pkg-config --cflags --libs PETSc) -I${CUDAHOME}/include -I${PETSC_DIR}/include -I${PETSC_DIR}/include -L${PETSC_DIR}/${PETSC_ARCH}/lib -lpetsc -L${CUDAHOME}/lib64 -lcudart -lcublas -lcusparse -lm
+mpicc -o test_gpu_long test_gpu_long.c $(pkg-config --cflags --libs PETSc) -I${CUDAHOME}/include -I${PETSC_DIR}/include -I${PETSC_DIR}/${PETSC_ARCH}/include -L${PETSC_DIR}/${PETSC_ARCH}/lib -lpetsc -L${CUDAHOME}/lib64 -lcudart -lcublas -lcusparse -lm
+
+./test_cuda -n 10 -vec_type cuda
+./test_gpu_long -n 5000000 -vec_type cuda -ksp_monitor

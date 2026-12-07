@@ -1,0 +1,37 @@
+srun: defined options
+srun: -------------------- --------------------
+srun: (null)              : hpc-gpu01
+srun: cpu-bind            : cores,verbose
+srun: cpus-per-task       : 1
+srun: distribution        : cyclic:cyclic
+srun: exact               : set
+srun: jobid               : 344769
+srun: job-name            : petsc
+srun: mem-per-cpu         : 8G
+srun: nodes               : 1
+srun: ntasks              : 1
+srun: oom-kill-step       : 0
+srun: tres-per-task       : cpu=1
+srun: verbose             : 1
+srun: -------------------- --------------------
+srun: end of defined options
+srun: jobid 344769: nodes(1):`hpc-gpu01', cpu counts: 1(x1)
+srun: CpuBindType=verbose,cores
+srun: launching StepId=344769.0 on host hpc-gpu01, 1 tasks: 0
+cpu-bind=MASK - hpc-gpu01, task  0  0 [1417979]: mask 0x10000 set
+srun: Node hpc-gpu01, 1 tasks started
+Vec Object: 1 MPI process
+  type: seqcuda
+2.
+2.
+2.
+2.
+2.
+2.
+2.
+2.
+2.
+2.
+Norme L2 de y = 6.32456 (attendu: 6.32456)
+srun: Received task exit notification for 1 task of StepId=344769.0 (status=0x0000).
+srun: hpc-gpu01: task 0: Completed

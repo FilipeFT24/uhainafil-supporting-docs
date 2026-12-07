@@ -6,9 +6,9 @@
     <iparam key="prepartitioning"       val="0"/>
     <iparam key="redistribution"        val="1"/>
     <sparam key="output_format"         val="HDF5"/>
-    <sparam key="output_path"           val="/gpfs/scratch/fortetenreiro/run/Grilli/visu/RX_c/R2_c_opt"/>
-    <sparam key="restartPath"           val="/gpfs/scratch/fortetenreiro/run/Grilli/restart/RX_c/R2_c_opt"/>
-    <sparam key="postProcPath"          val="/gpfs/scratch/fortetenreiro/run/Grilli/visu/RX_c/R2_c_opt/data"/>
+    <sparam key="output_path"           val="/gpfs/scratch/fortetenreiro/run/Grilli/visu/RX_c/R2_opt_c"/>
+    <sparam key="restartPath"           val="/gpfs/scratch/fortetenreiro/run/Grilli/restart/RX_c/R2_opt_c"/>
+    <sparam key="postProcPath"          val="/gpfs/scratch/fortetenreiro/run/Grilli/visu/RX_c/R2_opt_c/data"/>
     <sparam key="restartPrefix"         val="restart"/>
     <iparam key="conservativeVariables" val="2"/>
     <sparam key="visutype"              val="cells"/>
